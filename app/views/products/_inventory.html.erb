@@ -1,0 +1,11 @@
+<% if product.inventory_count.positive? %>
+    <p> <%= product.inventory_count %> in stock </p>
+<% else %>
+    <p> Out of stock </p>
+    <p> Would you like us to email you when this product is back in stock? </p>
+
+    <% form_with mode: [product, Subscriber.new] do |form| %>
+        <%= form.email_field :email, placeholder: "you@example.com", require: true %>"
+        <%= form.submit "Notify Me" %>
+    <% end %>
+<% end %>
